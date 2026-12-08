@@ -16,7 +16,7 @@ def model(dbt, session):
 #python models don't use Jinja. Here we are using dbt.ref to create model references
     df = dbt.ref('date_spine').to_pandas()
 
-# if you are using snowpark columns need to be uppercase    
+# if you are using snowpark columns need to be uppercase    
     df['IS_HOLIDAY'] = df['DATE_DAY'].isin(us_holidays)
 
 #in dbt, you always need to return your data frame at the end of your models
