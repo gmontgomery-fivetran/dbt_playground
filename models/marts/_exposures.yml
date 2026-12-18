@@ -1,0 +1,34 @@
+exposures:
+  - name: language_streaming_dashboard
+    label: "Language Streaming Dashboard"
+    type: dashboard
+    maturity: medium
+    url: https://bi.tool/dashboards/language-streaming
+    description: >
+      Breakdown of streaming volume by language — overall share of streams,
+      plus per-country and per-year/country splits. Used by the content and
+      localization teams to see which languages drive listening in each market.
+    depends_on:
+      - ref('dim_language__streams')
+      - ref('dim_language__streams_by_country')
+      - ref('dim_language__streams_by_year_country')
+    owner:
+      name: Analytics Team
+      email: analytics@example.com
+
+  - name: track_streams_dashboard
+    label: "Track Streams Dashboard"
+    type: dashboard
+    maturity: medium
+    url: https://bi.tool/dashboards/track-streams
+    description: >
+      Total streams per track across all time, plus dedicated 2016 and 2017
+      year views. Used to surface top-performing tracks and year-over-year
+      movement for editorial and A&R reporting.
+    depends_on:
+      - ref('dim_total_track__streams')
+      - ref('fct_total_track_streams__2016')
+      - ref('fct_total_track_streams__2017')
+    owner:
+      name: Analytics Team
+      email: analytics@example.com
